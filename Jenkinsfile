@@ -1,39 +1,44 @@
+
 pipeline {
-agent any
+    agent any
 
-```
-tools {
-    jdk 'OpenJDK-17'
-}
+    tools {
+        gradle 'Gradle'
+        jdk 'jdk'
+    }
 
-stages {
-    stage('Checkout') {
-        steps {
-            git 'https://github.com/Likhithagowda25/MyGradleApp.git'
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'master', url: 'https://github.com/harishbitcse82/MyGradleApp.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'gradle build'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'gradle test'
+            }
+        }
+
+        stage('Run Application') {
+            steps {
+                sh 'gradle run'
+            }
         }
     }
 
-    stage('Build') {
-        steps {
-            sh 'chmod +x gradlew'
-            sh './gradlew clean build'
+    post {
+        success {
+            echo 'Build and deployment successful!'
         }
-    }
-
-    stage('Stage') {
-        steps {
-            sh './gradlew assemble'
+        failure {
+            echo 'Build failed!'
         }
     }
 }
-
-post {
-    success {
-        archiveArtifacts artifacts: 'build/libs/*.jar', fingerprint: true
-        junit 'build/test-results/test/*.xml'
-    }
-}
-```
-
-}
-

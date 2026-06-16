@@ -34,7 +34,6 @@ mainClassName = 'App'
 task display{
 doLast{
 
-	print "Hello! BIT Students"
-	}
-
+	print "Hello!"
+}
 }
